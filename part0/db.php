@@ -14,3 +14,9 @@ function connectDB() {
 function hashPassword($plain) {
     return hash('sha256', $plain);
 }
+
+function q($sql, $args = []) {
+    $stmt = connectDB()->prepare($sql);
+    $stmt->execute($args);
+    return $stmt;
+}

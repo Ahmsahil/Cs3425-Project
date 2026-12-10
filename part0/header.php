@@ -1,4 +1,3 @@
-<?php /* Set $title before including this file */ ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,13 +11,13 @@
   <nav>
   <?php if (isLoggedIn('customer')): ?>
     <a href="cust_main.php">Shop</a>
-    <a href="cart.php">Cart (<?= (int)getCartCount($_SESSION['customer_id']) ?>)</a>
-    <a href="orders.php">My orders</a>
-    <a href="change_password.php">Change password</a>
-    <a href="logout.php">Logout</a>
+    <a href="cust_main.php?p=cart">Cart (<?= (int)getCartCount($_SESSION['customer_id']) ?>)</a>
+    <a href="cust_main.php?p=orders">My orders</a>
+    <a href="cust_main.php?p=password">Change password</a>
+    <a href="cust_main.php?p=logout">Logout</a>
   <?php elseif (isLoggedIn('employee')): ?>
     <a href="emp_main.php">Products</a>
-    <a href="logout.php">Logout</a>
+    <a href="emp_main.php?p=logout">Logout</a>
   <?php else: ?>
     <a href="cust_main.php">Shop</a>
     <a href="login.php">Login</a>
